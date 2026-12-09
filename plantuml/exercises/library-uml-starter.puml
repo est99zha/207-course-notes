@@ -42,4 +42,69 @@ abstract class Item {
 
 ' TODO: add the arrows between all of your types.
 
+
+interface Borrowable {
+  + getLoanPeriod() : int
+  + borrow(member : Member) : void
+  + isOnLoan() : boolean
+  + addHold(hold : Hold) : void
+}
+
+class Book {
+  + getLoanPeriod() : int
+}
+
+class DVD {
+  + getLoanPeriod() : int
+}
+
+class ReferenceItem {
+}
+
+class Member {
+  - memberNumber : String
+  - lateFee : double
+  + logIn() : void
+  + placeHold(item : Borrowable) : Hold
+  + setLateFee(fee : double) : void
+}
+
+class Librarian {
+  + addItem(item : Item) : void
+  + waiveLateFee(member : Member) : void
+}
+
+class Hold {
+  - member : Member
+  - item : Borrowable
+}
+
+class Catalogue {
+  + addItem(item : Item) : void
+}
+
+Item <|-- Book
+Item <|-- DVD
+Item <|-- ReferenceItem
+
+Borrowable <|.. Book
+Borrowable <|.. DVD
+
+Member "1" -- "0..*" Hold
+Borrowable "1" -- "0..*" Hold
+
+Member ..> Borrowable
+Librarian ..> Member
+Librarian ..> Catalogue
+Catalogue "1" -- "0..*" Item
+
+note right of Book
+  Loan period: 21 days
+end note
+
+note right of DVD
+  Loan period: 7 days
+end note
+
+
 @enduml
